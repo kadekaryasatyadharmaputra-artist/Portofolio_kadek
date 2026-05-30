@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Wistoria Academy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #06080F;
+    --navy2:   #0C1020;
+    --navy3:   #131828;
+    --navy4:   #1A2138;
+    --navy5:   #222A48;
+    --silver:  #B8C4E0;
+    --silver2: #D6DFF5;
+    --silver3: #7A89B0;
+    --blue:    #4A72C8;
+    --blue2:   #6B97F0;
+    --blue3:   #2A4A8C;
+    --purple:  #7C5CBF;
+    --purple2: #A87DE8;
+    --purple3: #3D2A70;
+    --gold:    #C8A84A;
+    --gold2:   #EAD080;
+    --gold3:   #7A6030;
+    --cyan:    #3BBFCF;
+    --cyan2:   #7DE0EE;
+    --red:     #8B2020;
+    --red2:    #C03030;
+    --white:   #EEF2FF;
+    --white2:  #99A8C8;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Crimson Pro', Georgia, serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  body::before {
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    pointer-events:none;
+    z-index:9990;
+    opacity:0.25;
+  }
+
+  .cursor { position:fixed; width:10px; height:10px; background:var(--blue2); border-radius:50%; pointer-events:none; z-index:99999; transition:transform 0.1s; mix-blend-mode:screen; }
+  .cursor-ring { position:fixed; width:32px; height:32px; border:1px solid var(--blue2); border-radius:50%; pointer-events:none; z-index:99998; transition:all 0.15s ease; opacity:0.5; }
+
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 60px;
+    background: linear-gradient(180deg, rgba(6,8,15,0.98) 0%, rgba(6,8,15,0.7) 80%, transparent 100%);
+    border-bottom: 1px solid rgba(74,114,200,0.15);
+  }
+  .nav-logo {
+    font-family:'Cinzel Decorative',serif;
+    font-size:13px;
+    color:var(--blue2);
+    letter-spacing:3px;
+    text-transform:uppercase;
+    display:flex; align-items:center; gap:10px;
+  }
+  .nav-logo .rune { color:var(--purple2); font-size:16px; }
+  .nav-links { display:flex; gap:40px; list-style:none; }
+  .nav-links a {
+    font-family:'Cinzel',serif;
+    font-size:11px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--silver3); text-decoration:none; transition:color 0.3s; position:relative;
+  }
+  .nav-links a::after {
+    content:''; position:absolute; bottom:-4px; left:0;
+    width:0; height:1px;
+    background:linear-gradient(90deg, var(--blue), var(--purple));
+    transition:width 0.3s;
+  }
+  .nav-links a:hover { color:var(--blue2); }
+  .nav-links a:hover::after { width:100%; }
+  .nav-links a.active { color:var(--blue2); }
+  .nav-links a.active::after { width:100%; }
+
+  .page { display:none; min-height:100vh; }
+  .page.active { display:block; }
+
+  #home {
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    min-height:100vh; overflow:hidden;
+  }
+
+  .bg-wistoria {
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 50%, rgba(74,114,200,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 15% 75%, rgba(124,92,191,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 30% at 85% 20%, rgba(59,191,207,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 70% at 50% 100%, rgba(12,16,32,0.95) 0%, transparent 50%);
+  }
+
+  .rune-circle {
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:750px; height:750px;
+    pointer-events:none;
+    animation:spinRune 40s linear infinite;
+    opacity:0.06;
+  }
+  .rune-circle-inner {
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:520px; height:520px;
+    pointer-events:none;
+    animation:spinRune 25s linear infinite reverse;
+    opacity:0.05;
+  }
+  @keyframes spinRune {
+    from { transform:translate(-50%,-50%) rotate(0deg); }
+    to   { transform:translate(-50%,-50%) rotate(360deg); }
+  }
+
+  .spell-particle {
+    position:absolute; border-radius:50%;
+    pointer-events:none;
+    animation:spellFloat linear infinite;
+  }
+  @keyframes spellFloat {
+    0%   { transform:translateY(100vh) scale(0); opacity:0; }
+    5%   { opacity:1; }
+    95%  { opacity:0.6; }
+    100% { transform:translateY(-80px) scale(1.5); opacity:0; }
+  }
+
+  .star-field { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .star {
+    position:absolute; background:var(--silver2); border-radius:50%;
+    animation:twinkle ease-in-out infinite alternate;
+  }
+  @keyframes twinkle {
+    from { opacity:0.1; }
+    to   { opacity:0.7; }
+  }
+
+  .hero-content {
+    position:relative; z-index:2;
+    text-align:center; padding:120px 40px 80px;
+    max-width:900px;
+  }
+  .hero-guild-badge {
+    display:inline-flex; align-items:center; gap:12px;
+    font-family:'Cinzel',serif; font-size:10px; letter-spacing:4px; text-transform:uppercase;
+    color:var(--blue); border:1px solid rgba(74,114,200,0.3);
+    padding:8px 24px; margin-bottom:32px;
+    background:rgba(74,114,200,0.05);
+    animation:fadeInDown 1s ease 0.2s both;
+  }
+  .hero-guild-badge .rune-sym { color:var(--purple2); font-size:14px; }
+  .hero-name {
+    font-family:'Cinzel Decorative',serif;
+    font-size:clamp(44px,7.5vw,90px); font-weight:900; line-height:1.05;
+    color:var(--white); animation:fadeInUp 1s ease 0.4s both;
+  }
+  .hero-name .blue-glow {
+    background:linear-gradient(135deg, var(--blue2) 0%, var(--purple2) 60%, var(--cyan2) 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    background-clip:text;
+    filter:drop-shadow(0 0 20px rgba(74,114,200,0.5));
+  }
+  .hero-rank {
+    font-family:'Cinzel',serif; font-size:clamp(10px,1.8vw,14px); letter-spacing:6px; text-transform:uppercase;
+    color:var(--silver3); margin:18px 0 14px;
+    animation:fadeInUp 1s ease 0.6s both;
+  }
+  .hero-rank .rank-num { color:var(--purple2); }
+  .hero-divider {
+    display:flex; align-items:center; gap:16px; justify-content:center;
+    margin:20px 0 28px; animation:fadeInUp 1s ease 0.7s both;
+  }
+  .hero-divider .line {
+    flex:1; max-width:100px; height:1px;
+    background:linear-gradient(90deg, transparent, var(--blue3));
+  }
+  .hero-divider .line.r { background:linear-gradient(90deg, var(--blue3), transparent); }
+  .hero-divider .sym { color:var(--blue2); font-size:18px; }
+  .hero-desc {
+    font-size:18px; line-height:1.75; color:var(--silver3);
+    max-width:620px; margin:0 auto 36px;
+    animation:fadeInUp 1s ease 0.8s both; font-style:italic;
+  }
+  .hero-stats {
+    display:flex; gap:60px; justify-content:center; margin-bottom:44px;
+    animation:fadeInUp 1s ease 0.9s both;
+  }
+  .stat { text-align:center; }
+  .stat-num {
+    font-family:'Cinzel Decorative',serif; font-size:34px;
+    background:linear-gradient(135deg, var(--blue2), var(--purple2));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    display:block; line-height:1;
+  }
+  .stat-label {
+    font-family:'Cinzel',serif; font-size:9px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--silver3); margin-top:6px; display:block;
+  }
+  .hero-cta { display:flex; gap:20px; justify-content:center; animation:fadeInUp 1s ease 1s both; }
+  .btn-primary {
+    font-family:'Cinzel',serif; font-size:11px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--navy); background:linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+    border:none; padding:14px 32px; cursor:none; transition:all 0.3s;
+    clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(74,114,200,0.4); filter:brightness(1.15); }
+  .btn-secondary {
+    font-family:'Cinzel',serif; font-size:11px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--blue2); background:transparent;
+    border:1px solid rgba(74,114,200,0.4);
+    padding:14px 32px; cursor:none; transition:all 0.3s;
+    clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  }
+  .btn-secondary:hover { background:rgba(74,114,200,0.08); border-color:var(--blue2); transform:translateY(-2px); }
+
+  .corner-deco { position:absolute; width:90px; height:90px; opacity:0.25; }
+  .corner-deco.tl { top:88px; left:20px; }
+  .corner-deco.tr { top:88px; right:20px; transform:scaleX(-1); }
+  .corner-deco.bl { bottom:20px; left:20px; transform:scaleY(-1); }
+  .corner-deco.br { bottom:20px; right:20px; transform:scale(-1); }
+
+  #about   { padding:120px 60px 80px; max-width:1200px; margin:0 auto; }
+  #portfolio { padding:120px 60px 80px; max-width:1300px; margin:0 auto; }
+
+  .page-header { text-align:center; margin-bottom:72px; }
+  .page-tag {
+    font-family:'Cinzel',serif; font-size:10px; letter-spacing:5px; text-transform:uppercase;
+    color:var(--blue3); display:block; margin-bottom:14px;
+  }
+  .page-title {
+    font-family:'Cinzel Decorative',serif;
+    font-size:clamp(34px,5vw,62px); color:var(--white);
+    position:relative; display:inline-block;
+  }
+  .page-title .accent {
+    background:linear-gradient(135deg, var(--blue2) 0%, var(--purple2) 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  }
+  .page-title-line {
+    display:block; width:60px; height:2px;
+    background:linear-gradient(90deg, transparent, var(--blue), var(--purple), transparent);
+    margin:18px auto 0;
+  }
+
+  .about-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:50px;
+    align-items:start; margin-bottom:72px;
+  }
+  .spell-card {
+    background:linear-gradient(135deg, var(--navy2) 0%, var(--navy3) 100%);
+    border:1px solid rgba(74,114,200,0.18); padding:38px;
+    position:relative; overflow:hidden;
+  }
+  .spell-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, transparent, var(--blue), var(--purple), transparent);
+  }
+  .spell-card::after {
+    content:''; position:absolute; top:8px; right:8px; width:18px; height:18px;
+    border-top:1px solid var(--blue3); border-right:1px solid var(--blue3); opacity:0.6;
+  }
+  .spell-card .card-corner-bl {
+    position:absolute; bottom:8px; left:8px; width:18px; height:18px;
+    border-bottom:1px solid var(--blue3); border-left:1px solid var(--blue3); opacity:0.6;
+  }
+  .card-label {
+    font-family:'Cinzel',serif; font-size:10px; letter-spacing:4px; text-transform:uppercase;
+    color:var(--blue2); margin-bottom:20px; display:flex; align-items:center; gap:10px;
+  }
+  .card-label .lbl-icon { font-size:14px; color:var(--purple2); }
+
+  .profile-photo-wrapper { display:flex; justify-content:center; margin-bottom:26px; }
+  .profile-photo-frame { position:relative; width:140px; height:140px; }
+  .ring-outer {
+    position:absolute; inset:0;
+    border:2px solid rgba(74,114,200,0.5);
+    border-radius:50%;
+    animation:ringPulse 3s ease-in-out infinite;
+  }
+  .ring-inner {
+    position:absolute; inset:6px;
+    border:1px solid rgba(124,92,191,0.3);
+    border-radius:50%; overflow:hidden;
+    background:var(--navy3);
+  }
+  .ring-inner img { width:100%; height:100%; object-fit:cover; display:block; border-radius:50%; }
+  .profile-photo-placeholder {
+    width:100%; height:100%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:6px; color:var(--blue3);
+  }
+  .profile-photo-placeholder span:first-child { font-size:30px; }
+  .profile-photo-placeholder span:last-child { font-family:'Cinzel',serif; font-size:8px; letter-spacing:2px; text-align:center; }
+  .profile-badge {
+    position:absolute; bottom:4px; right:4px; width:24px; height:24px;
+    background:linear-gradient(135deg,var(--blue),var(--purple)); border-radius:50%;
+    border:2px solid var(--navy2); display:flex; align-items:center; justify-content:center;
+    font-size:10px; color:var(--white); z-index:2;
+  }
+  @keyframes ringPulse {
+    0%,100% { opacity:0.5; transform:scale(1); }
+    50% { opacity:1; transform:scale(1.04); }
+  }
+
+  .about-bio { font-size:17px; line-height:1.8; color:var(--silver3); }
+  .about-bio strong { color:var(--blue2); font-style:italic; }
+
+  .skills-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .skill-item { display:flex; flex-direction:column; gap:6px; }
+  .skill-name {
+    font-family:'Cinzel',serif; font-size:10px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--silver3); display:flex; justify-content:space-between;
+  }
+  .skill-name span { color:var(--blue2); }
+  .skill-bar { height:3px; background:rgba(255,255,255,0.05); position:relative; overflow:hidden; }
+  .skill-fill {
+    height:100%; background:linear-gradient(90deg, var(--blue3), var(--blue), var(--purple2));
+    position:relative; transition:width 1.5s ease;
+  }
+  .skill-fill::after {
+    content:''; position:absolute; right:0; top:0; width:6px; height:100%;
+    background:var(--cyan2); box-shadow:0 0 6px var(--cyan);
+  }
+
+  .exp-section { margin-bottom:72px; }
+  .exp-title {
+    font-family:'Cinzel Decorative',serif; font-size:26px;
+    background:linear-gradient(90deg,var(--blue2),var(--purple2));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+    margin-bottom:36px; text-align:center;
+  }
+  .timeline { position:relative; max-width:800px; margin:0 auto; }
+  .timeline::before {
+    content:''; position:absolute; left:50%; top:0; bottom:0; width:1px;
+    background:linear-gradient(180deg, transparent, var(--blue3), var(--blue3), transparent);
+    transform:translateX(-50%);
+  }
+  .timeline-item { display:flex; gap:40px; margin-bottom:44px; position:relative; }
+  .timeline-item:nth-child(odd) { flex-direction:row-reverse; }
+  .timeline-item:nth-child(odd) .timeline-content { text-align:right; }
+  .timeline-item:nth-child(odd) .exp-tags { justify-content:flex-end; }
+  .timeline-dot {
+    position:absolute; left:50%; top:22px;
+    transform:translateX(-50%);
+    width:16px; height:16px;
+    background:var(--navy); border:2px solid var(--blue);
+    border-radius:50%; z-index:2;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 0 10px rgba(74,114,200,0.5);
+  }
+  .timeline-dot::after { content:''; width:6px; height:6px; background:var(--blue2); border-radius:50%; }
+  .timeline-content {
+    flex:1; background:var(--navy2); border:1px solid rgba(74,114,200,0.12); padding:22px 26px; position:relative;
+  }
+  .timeline-content::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:1px;
+    background:linear-gradient(90deg, transparent, rgba(74,114,200,0.3), transparent);
+  }
+  .exp-org { font-family:'Cinzel',serif; font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--blue2); margin-bottom:8px; }
+  .exp-role { font-size:20px; font-weight:600; color:var(--white); margin-bottom:6px; }
+  .exp-year { font-family:'Cinzel',serif; font-size:10px; color:var(--silver3); letter-spacing:2px; margin-bottom:12px; }
+  .exp-desc { font-size:15px; color:var(--silver3); line-height:1.6; }
+  .exp-tags { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .exp-tag {
+    font-family:'Cinzel',serif; font-size:9px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--blue3); border:1px solid rgba(74,114,200,0.25); padding:3px 10px;
+  }
+
+  /* ==============================
+    CERTIFICATES
+  ============================== */
+  .cert-section { margin-bottom:72px; }
+  .certs-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; max-width:700px; margin:0 auto; }
+
+  .cert-card {
+    background:var(--navy2);
+    border:1px solid rgba(74,114,200,0.15);
+    overflow:hidden;
+    position:relative;
+    transition:border-color 0.3s, transform 0.3s;
+    display:flex;
+    flex-direction:column;
+  }
+  .cert-card:hover {
+    border-color:rgba(74,114,200,0.45);
+    transform:translateY(-4px);
+  }
+  .cert-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, transparent, var(--blue), var(--purple), transparent);
+    z-index:1;
+  }
+
+  /* ===== BAGIAN GAMBAR SERTIFIKAT ===== */
+  /* Ganti src="..." di tag <img> dengan nama file foto sertifikat lo  */
+  /* Contoh: src="sertifikat-kore-agate.jpg" atau src="cert1.png"      */
+  .cert-img-wrap {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    background: var(--navy3);
+    border-bottom: 1px solid rgba(74,114,200,0.15);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .cert-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+  .cert-card:hover .cert-img-wrap img {
+    transform: scale(1.04);
+  }
+  /* Placeholder muncul otomatis kalau gambar gagal load */
+  .cert-img-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--blue3);
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 16px;
+    border: 2px dashed rgba(74,114,200,0.2);
+  }
+  .cert-img-placeholder .ph-icon { font-size: 30px; opacity: 0.5; }
+
+  /* Info bawah gambar */
+  .cert-card-body {
+    padding: 18px 18px 48px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    flex: 1;
+  }
+  .cert-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: linear-gradient(135deg, rgba(74,114,200,0.15), rgba(124,92,191,0.15));
+    border: 1px solid rgba(74,114,200,0.25);
+    display: flex; align-items: center; justify-content: center; font-size: 18px;
+  }
+  .cert-name { font-family:'Cinzel',serif; font-size:12px; letter-spacing:1px; color:var(--blue2); margin-bottom:4px; }
+  .cert-issuer { font-size:13px; color:var(--silver3); line-height:1.4; }
+  .cert-year { font-family:'Cinzel',serif; font-size:10px; color:var(--blue3); letter-spacing:2px; margin-top:6px; display:block; }
+
+  .btn-view {
+    font-family:'Cinzel',serif; font-size:9px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--blue2); background:transparent;
+    border:1px solid rgba(74,114,200,0.35);
+    padding:5px 14px; cursor:none; transition:all 0.3s;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .btn-view:hover { background:rgba(74,114,200,0.1); border-color:var(--blue2); }
+  .btn-view svg { width:11px; height:11px; }
+  .cert-view-btn { position:absolute; bottom:14px; right:14px; }
+
+  /* ==============================
+    PORTFOLIO
+  ============================== */
+  .projects-grid { display:grid; grid-template-columns:1fr 1fr; gap:36px; margin-top:56px; }
+  .project-card {
+    background:var(--navy2); border:1px solid rgba(74,114,200,0.12); overflow:hidden;
+    position:relative; transition:transform 0.4s, border-color 0.4s; cursor:none;
+  }
+  .project-card:hover { transform:translateY(-8px); border-color:rgba(74,114,200,0.45); }
+  .project-card:hover .thumb-overlay { opacity:1; }
+  .project-card:hover .project-thumb img { transform:scale(1.05); }
+
+  .project-thumb { height:260px; position:relative; overflow:hidden; background:var(--navy3); }
+  .project-thumb img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.5s ease; }
+  .thumb-gradient {
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, transparent 35%, rgba(6,8,15,0.8) 100%);
+    pointer-events:none;
+  }
+  .project-thumb-placeholder {
+    width:100%; height:100%;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; color:var(--blue3);
+  }
+  .project-thumb-placeholder span:first-child { font-size:44px; opacity:0.4; }
+  .project-thumb-placeholder span:last-child { font-family:'Cinzel',serif; font-size:9px; letter-spacing:3px; text-transform:uppercase; opacity:0.5; }
+
+  .thumb-overlay {
+    position:absolute; inset:0;
+    background:rgba(6,8,15,0.0);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; transition:opacity 0.25s;
+    overflow:hidden; pointer-events:none;
+  }
+  .project-card:hover .thumb-overlay { opacity:1; pointer-events:all; }
+  .thumb-overlay::before {
+    content:''; position:absolute; inset:0;
+    background:rgba(6,8,15,0.82);
+    opacity:0; transition:opacity 0.4s 0.05s;
+  }
+  .project-card:hover .thumb-overlay::before { opacity:1; }
+
+  .sword-guardian {
+    position:absolute; top:50%; left:50%;
+    transform:translate(-50%,-50%) rotate(-40deg) translateY(-60px);
+    width:120px; height:auto; z-index:10;
+    transition:transform 0.45s cubic-bezier(0.22,1,0.36,1), opacity 0.3s;
+    opacity:0;
+    filter:drop-shadow(0 0 8px rgba(107,151,240,0.8)) drop-shadow(0 0 20px rgba(74,114,200,0.5));
+  }
+  .project-card:hover .sword-guardian {
+    opacity:1;
+    transform:translate(-50%,-50%) rotate(-40deg) translateY(0px);
+    animation:swordGuard 0.45s cubic-bezier(0.22,1,0.36,1) forwards, swordIdle 2s ease-in-out 0.5s infinite alternate;
+  }
+  @keyframes swordGuard {
+    0%   { transform:translate(-50%,-50%) rotate(-60deg) translateY(-80px) scale(0.7); opacity:0; }
+    60%  { transform:translate(-50%,-50%) rotate(-35deg) translateY(8px) scale(1.05); opacity:1; }
+    100% { transform:translate(-50%,-50%) rotate(-40deg) translateY(0px) scale(1); opacity:1; }
+  }
+  @keyframes swordIdle {
+    from { filter:drop-shadow(0 0 8px rgba(107,151,240,0.8)) drop-shadow(0 0 20px rgba(74,114,200,0.5)); }
+    to   { filter:drop-shadow(0 0 14px rgba(168,125,232,0.9)) drop-shadow(0 0 30px rgba(124,92,191,0.7)); }
+  }
+
+  .sword-sparks { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:0; height:0; z-index:11; pointer-events:none; }
+  .spark { position:absolute; width:3px; height:3px; border-radius:50%; background:var(--cyan2); opacity:0; transform-origin:center; }
+  .project-card:hover .spark { animation:sparkFly 0.6s ease-out forwards; }
+  @keyframes sparkFly {
+    0%   { opacity:1; transform:translate(0,0) scale(1); }
+    100% { opacity:0; transform:translate(var(--sx),var(--sy)) scale(0.2); }
+  }
+
+  .guardian-rune-ring {
+    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    width:140px; height:140px; border-radius:50%;
+    border:1px solid rgba(74,114,200,0.0); z-index:9;
+    opacity:0; transition:opacity 0.3s 0.2s, border-color 0.3s 0.2s;
+  }
+  .guardian-rune-ring::before {
+    content:''; position:absolute; inset:8px; border-radius:50%;
+    border:1px solid rgba(124,92,191,0.0); transition:border-color 0.3s 0.25s;
+  }
+  .project-card:hover .guardian-rune-ring {
+    opacity:1; border-color:rgba(74,114,200,0.5);
+    animation:runeRingSpin 4s linear infinite;
+  }
+  .project-card:hover .guardian-rune-ring::before {
+    border-color:rgba(124,92,191,0.4);
+    animation:runeRingSpin 2.5s linear infinite reverse;
+  }
+  @keyframes runeRingSpin { from{transform:translate(-50%,-50%) rotate(0deg);} to{transform:translate(-50%,-50%) rotate(360deg);} }
+
+  .sealed-text {
+    position:absolute; bottom:20px; left:0; right:0; text-align:center;
+    font-family:'Cinzel',serif; font-size:11px; letter-spacing:5px; text-transform:uppercase;
+    color:var(--blue2); opacity:0; transform:translateY(10px);
+    transition:opacity 0.4s 0.35s, transform 0.4s 0.35s; z-index:12;
+    text-shadow:0 0 14px rgba(107,151,240,0.9), 0 0 30px rgba(74,114,200,0.5);
+  }
+  .project-card:hover .sealed-text { opacity:1; transform:translateY(0); }
+  .project-type-badge {
+    position:absolute; top:14px; right:14px;
+    font-family:'Cinzel',serif; font-size:9px; letter-spacing:3px; text-transform:uppercase;
+    padding:5px 12px; z-index:2;
+  }
+  .badge-2d { background:rgba(124,92,191,0.35); border:1px solid rgba(168,125,232,0.5); color:var(--purple2); }
+  .badge-3d { background:rgba(74,114,200,0.35); border:1px solid rgba(107,151,240,0.5); color:var(--blue2); }
+
+  .project-info { padding:26px 26px 30px; }
+  .project-num { font-family:'Cinzel Decorative',serif; font-size:11px; color:var(--blue3); letter-spacing:4px; margin-bottom:10px; }
+  .project-name { font-family:'Cinzel',serif; font-size:21px; color:var(--white); margin-bottom:12px; letter-spacing:1px; }
+  .project-desc { font-size:16px; color:var(--silver3); line-height:1.7; margin-bottom:18px; }
+  .project-tech { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .tech-tag {
+    font-family:'Cinzel',serif; font-size:9px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--blue3); border:1px solid rgba(74,114,200,0.25); padding:4px 12px; transition:all 0.2s;
+  }
+  .tech-tag:hover { color:var(--blue2); border-color:rgba(74,114,200,0.55); }
+  .project-meta {
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:14px; border-top:1px solid rgba(74,114,200,0.1);
+  }
+  .project-year { font-family:'Cinzel',serif; font-size:11px; letter-spacing:3px; color:var(--blue3); }
+  .project-links { display:flex; gap:12px; }
+  .project-link {
+    font-family:'Cinzel',serif; font-size:10px; letter-spacing:2px; text-transform:uppercase;
+    color:var(--blue2); text-decoration:none; border-bottom:1px solid rgba(74,114,200,0.35);
+    transition:border-color 0.2s; cursor:none;
+  }
+  .project-link:hover { border-color:var(--blue2); }
+
+  /* ==============================
+    MODAL
+  ============================== */
+  .modal-backdrop {
+    position:fixed; inset:0; z-index:10000;
+    background:rgba(6,8,15,0.92);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none;
+    transition:opacity 0.3s ease;
+    backdrop-filter:blur(6px);
+  }
+  .modal-backdrop.open { opacity:1; pointer-events:all; }
+  .modal-box {
+    position:relative; background:var(--navy2);
+    border:1px solid rgba(74,114,200,0.35);
+    max-width:800px; width:90vw; max-height:88vh;
+    overflow:hidden;
+    transform:scale(0.92) translateY(20px);
+    transition:transform 0.35s cubic-bezier(0.22,1,0.36,1);
+    display:flex; flex-direction:column;
+  }
+  .modal-backdrop.open .modal-box { transform:scale(1) translateY(0); }
+  .modal-box::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, transparent, var(--blue), var(--purple), transparent);
+  }
+  .modal-header {
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 24px 16px; border-bottom:1px solid rgba(74,114,200,0.15); flex-shrink:0;
+  }
+  .modal-title-block { display:flex; flex-direction:column; gap:4px; }
+  .modal-num { font-family:'Cinzel',serif; font-size:9px; letter-spacing:4px; color:var(--blue3); text-transform:uppercase; }
+  .modal-name { font-family:'Cinzel',serif; font-size:20px; color:var(--white); letter-spacing:1px; }
+  .modal-close {
+    width:34px; height:34px; background:transparent;
+    border:1px solid rgba(74,114,200,0.3); color:var(--silver3); font-size:18px; line-height:1;
+    display:flex; align-items:center; justify-content:center;
+    cursor:none; transition:all 0.2s; flex-shrink:0;
+  }
+  .modal-close:hover { border-color:var(--blue2); color:var(--blue2); background:rgba(74,114,200,0.1); }
+  .modal-body { overflow-y:auto; flex:1; display:flex; flex-direction:column; }
+  .modal-img-wrap {
+    width:100%; background:var(--navy3);
+    display:flex; align-items:center; justify-content:center;
+    min-height:280px; max-height:480px; overflow:hidden; position:relative;
+  }
+  .modal-img-wrap img { width:100%; height:100%; object-fit:contain; display:block; max-height:480px; }
+  .modal-img-placeholder {
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+    color:var(--blue3); padding:60px;
+  }
+  .modal-img-placeholder span:first-child { font-size:60px; opacity:0.3; }
+  .modal-img-placeholder span:last-child { font-family:'Cinzel',serif; font-size:10px; letter-spacing:3px; text-transform:uppercase; opacity:0.4; }
+  .modal-info { padding:22px 24px 28px; }
+  .modal-desc { font-size:16px; color:var(--silver3); line-height:1.75; margin-bottom:16px; }
+  .modal-tech { display:flex; flex-wrap:wrap; gap:8px; }
+  .modal-box::after {
+    content:''; position:absolute; bottom:8px; right:8px; width:18px; height:18px;
+    border-bottom:1px solid var(--blue3); border-right:1px solid var(--blue3); opacity:0.5;
+  }
+
+  /* Cert modal */
+  .cert-modal-body { padding:28px 24px; display:flex; gap:20px; align-items:flex-start; }
+  .cert-modal-icon-big {
+    width:64px; height:64px; flex-shrink:0;
+    background:linear-gradient(135deg, rgba(74,114,200,0.15), rgba(124,92,191,0.15));
+    border:1px solid rgba(74,114,200,0.3);
+    display:flex; align-items:center; justify-content:center; font-size:32px;
+  }
+  .cert-modal-detail { flex:1; }
+  .cert-modal-name { font-family:'Cinzel',serif; font-size:18px; color:var(--white); margin-bottom:8px; letter-spacing:1px; }
+  .cert-modal-issuer { font-size:15px; color:var(--silver3); line-height:1.6; margin-bottom:12px; }
+  .cert-modal-year { font-family:'Cinzel',serif; font-size:11px; color:var(--blue3); letter-spacing:3px; }
+  .cert-modal-badge {
+    display:inline-flex; align-items:center; gap:8px; margin-top:16px;
+    font-family:'Cinzel',serif; font-size:9px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--blue2); border:1px solid rgba(74,114,200,0.3); padding:6px 16px;
+    background:rgba(74,114,200,0.05);
+  }
+
+  footer {
+    background:var(--navy2); border-top:1px solid rgba(74,114,200,0.12);
+    padding:38px 60px; text-align:center; position:relative;
+  }
+  footer::before {
+    content:'✦ ᚱ ✦'; font-family:'Cinzel',serif; font-size:14px; color:var(--blue3);
+    display:block; letter-spacing:10px; margin-bottom:14px;
+  }
+  .footer-text { font-family:'Cinzel',serif; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--silver3); opacity:0.35; }
+
+  @keyframes fadeInDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fadeInUp   { from { opacity:0; transform:translateY(20px);  } to { opacity:1; transform:translateY(0); } }
+  .reveal { opacity:0; transform:translateY(30px); transition:opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  @media (max-width:768px) {
+    nav { padding:14px 22px; }
+    .nav-links { gap:18px; }
+    #about, #portfolio { padding:96px 22px 56px; }
+    .about-grid { grid-template-columns:1fr; }
+    .projects-grid { grid-template-columns:1fr; }
+    .certs-grid { grid-template-columns:1fr; }
+    .timeline::before { left:18px; }
+    .timeline-item { flex-direction:column !important; }
+    .timeline-item .timeline-content { text-align:left !important; }
+    .timeline-item .exp-tags { justify-content:flex-start !important; }
+    .timeline-dot { left:18px; }
+    .hero-stats { gap:24px; }
+    .hero-cta { flex-direction:column; align-items:center; }
+    .modal-box { width:95vw; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- MODAL -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+  <div class="modal-box" id="modalBox">
+    <div class="modal-header">
+      <div class="modal-title-block">
+        <span class="modal-num" id="modalNum"></span>
+        <span class="modal-name" id="modalName"></span>
+      </div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-logo">
+    <span class="rune">ᚹ</span> WiKrama <span style="color:var(--silver3);font-size:11px;letter-spacing:1px;">Academy</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a href="#" onclick="showPage('about')" id="nav-about">About Me</a></li>
+    <li><a href="#" onclick="showPage('portfolio')" id="nav-portfolio">Portfolio</a></li>
+  </ul>
+</nav>
+
+<div id="particles-container" style="position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;"></div>
+<div class="star-field" id="starField"></div>
+
+<!-- ===================== HOME ===================== -->
+<div class="page active" id="home">
+  <div class="bg-wistoria"></div>
+
+  <svg class="rune-circle" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="300" cy="300" r="280" stroke="#4A72C8" stroke-width="1"/>
+    <circle cx="300" cy="300" r="250" stroke="#4A72C8" stroke-width="0.5"/>
+    <circle cx="300" cy="300" r="210" stroke="#7C5CBF" stroke-width="0.8" stroke-dasharray="6 10"/>
+    <circle cx="300" cy="300" r="180" stroke="#4A72C8" stroke-width="0.5" stroke-dasharray="2 8"/>
+    <text x="292" y="26" fill="#6B97F0" font-size="14" font-family="serif">ᚱ</text>
+    <text x="292" y="584" fill="#6B97F0" font-size="14" font-family="serif">ᚹ</text>
+    <text x="16" y="306" fill="#6B97F0" font-size="14" font-family="serif">ᚠ</text>
+    <text x="570" y="306" fill="#6B97F0" font-size="14" font-family="serif">ᚢ</text>
+    <text x="84" y="94" fill="#A87DE8" font-size="11" font-family="serif">✦</text>
+    <text x="504" y="94" fill="#A87DE8" font-size="11" font-family="serif">✦</text>
+    <text x="84" y="520" fill="#A87DE8" font-size="11" font-family="serif">✦</text>
+    <text x="504" y="520" fill="#A87DE8" font-size="11" font-family="serif">✦</text>
+    <polygon points="300,28 316,268 540,238 356,348 400,568 300,420 200,568 244,348 60,238 284,268" stroke="#4A72C8" stroke-width="0.5" fill="none" opacity="0.6"/>
+    <line x1="300" y1="20" x2="300" y2="90" stroke="#4A72C8" stroke-width="1"/>
+    <line x1="300" y1="510" x2="300" y2="580" stroke="#4A72C8" stroke-width="1"/>
+    <line x1="20" y1="300" x2="90" y2="300" stroke="#4A72C8" stroke-width="1"/>
+    <line x1="510" y1="300" x2="580" y2="300" stroke="#4A72C8" stroke-width="1"/>
+    <line x1="95" y1="95" x2="145" y2="145" stroke="#7C5CBF" stroke-width="0.7"/>
+    <line x1="455" y1="455" x2="505" y2="505" stroke="#7C5CBF" stroke-width="0.7"/>
+    <line x1="505" y1="95" x2="455" y2="145" stroke="#7C5CBF" stroke-width="0.7"/>
+    <line x1="95" y1="505" x2="145" y2="455" stroke="#7C5CBF" stroke-width="0.7"/>
+  </svg>
+
+  <svg class="rune-circle-inner" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="250" cy="250" r="230" stroke="#4A72C8" stroke-width="0.5" stroke-dasharray="4 10"/>
+    <circle cx="250" cy="250" r="195" stroke="#7C5CBF" stroke-width="0.7" stroke-dasharray="2 7"/>
+    <polygon points="250,20 470,470 30,470" stroke="#4A72C8" stroke-width="0.7" fill="none" opacity="0.5"/>
+    <polygon points="250,480 30,30 470,30" stroke="#7C5CBF" stroke-width="0.5" fill="none" opacity="0.5"/>
+    <text x="236" y="75" fill="#6B97F0" font-size="12" font-family="serif">ᚦ</text>
+    <text x="68" y="440" fill="#A87DE8" font-size="12" font-family="serif">ᛁ</text>
+    <text x="408" y="440" fill="#6B97F0" font-size="12" font-family="serif">ᚾ</text>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-guild-badge">
+      <span class="rune-sym">ᚹ</span>
+      WiKrama Academy — Student Mage &amp; Artisan
+      <span class="rune-sym">ᚱ</span>
+    </div>
+    <h1 class="hero-name">
+      Kadek<br>
+      <span class="blue-glow">Aryasatya Dharma Putra</span>
+    </h1>
+    <p class="hero-rank">
+      Game Developer · 2D &amp; 3D · Rank <span class="rank-num">ZERO</span> Climber
+    </p>
+    <div class="hero-divider">
+      <span class="line"></span>
+      <span class="sym">✦</span>
+      <span class="line r"></span>
+    </div>
+    <p class="hero-desc">
+      Menempa dunia dari piksel dan poligon. Pelajar yang membangun game dengan tekad seorang pejuang tanpa magic — dari 2D platformer hingga 3D adventure.
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">6</span><span class="stat-label">Projects</span></div>
+      <div class="stat"><span class="stat-num">3</span><span class="stat-label">Experiences</span></div>
+      <div class="stat"><span class="stat-num">2D/3D</span><span class="stat-label">Expertise</span></div>
+      <div class="stat"><span class="stat-num">01%</span><span class="stat-label">Code</span></div>
+    </div>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="showPage('portfolio')">Lihat Portfolio</button>
+      <button class="btn-secondary" onclick="showPage('about')">Tentang Saya</button>
+    </div>
+  </div>
+
+  <div class="corner-deco tl">
+    <svg viewBox="0 0 90 90" fill="none"><path d="M0 0 L90 0 M0 0 L0 90" stroke="#4A72C8" stroke-width="1.5"/><path d="M18 0 L18 18 L0 18" stroke="#4A72C8" stroke-width="0.7"/><path d="M36 0 L36 6" stroke="#7C5CBF" stroke-width="0.7"/><path d="M0 36 L6 36" stroke="#7C5CBF" stroke-width="0.7"/><text x="4" y="42" fill="#4A72C8" font-size="10">ᚱ</text></svg>
+  </div>
+  <div class="corner-deco tr">
+    <svg viewBox="0 0 90 90" fill="none"><path d="M0 0 L90 0 M0 0 L0 90" stroke="#4A72C8" stroke-width="1.5"/><path d="M18 0 L18 18 L0 18" stroke="#4A72C8" stroke-width="0.7"/><text x="4" y="42" fill="#7C5CBF" font-size="10">ᚹ</text></svg>
+  </div>
+  <div class="corner-deco bl">
+    <svg viewBox="0 0 90 90" fill="none"><path d="M0 0 L90 0 M0 0 L0 90" stroke="#4A72C8" stroke-width="1.5"/><path d="M18 0 L18 18 L0 18" stroke="#4A72C8" stroke-width="0.7"/></svg>
+  </div>
+  <div class="corner-deco br">
+    <svg viewBox="0 0 90 90" fill="none"><path d="M0 0 L90 0 M0 0 L0 90" stroke="#4A72C8" stroke-width="1.5"/><path d="M18 0 L18 18 L0 18" stroke="#4A72C8" stroke-width="0.7"/></svg>
+  </div>
+</div>
+
+<!-- ===================== ABOUT ===================== -->
+<div class="page" id="about">
+  <div class="page-header reveal">
+    <span class="page-tag">ᚱ Wistoria Codex ᚱ</span>
+    <h2 class="page-title">About <span class="accent">Me</span></h2>
+    <span class="page-title-line"></span>
+  </div>
+
+  <div class="about-grid reveal">
+    <div class="spell-card">
+      <div class="card-corner-bl"></div>
+      <div class="card-label"><span class="lbl-icon">ᚹ</span> Profil Mage</div>
+      <div class="profile-photo-wrapper">
+        <div class="profile-photo-frame">
+          <div class="ring-outer"></div>
+          <div class="ring-inner">
+            <img src="Screenshot 2025-07-10 002359.png" alt="Foto Profil Kadek Aryasatya"
+              onerror="this.style.display='none';this.parentElement.innerHTML='<div class=\'profile-photo-placeholder\'><span>✦</span><span>Foto Profil</span></div>'" />
+          </div>
+          <div class="profile-badge">✦</div>
+        </div>
+      </div>
+      <p class="about-bio">
+        Halo! Saya seorang <strong>pelajar game developer</strong> yang lagi mendalami dunia game dari dua sisi — <strong>2D dan 3D</strong>. Passion saya ada di seni visual game, level design, dan bikin dunia yang bisa dinikmati orang lain.
+        <br><br>
+        Saya lebih banyak fokus ke sisi <strong>artistik dan desain</strong> dibanding coding. Perjalanan saya dimulai dari kelas-kelas game dev, workshop, dan program intensif bareng komunitas-komunitas keren di industri ini.
+        <br><br>
+        Motto saya: <em>"Bahkan yang terbawah pun bisa melampaui yang teratas."</em>
+      </p>
+    </div>
+
+    <div class="spell-card">
+      <div class="card-corner-bl"></div>
+      <div class="card-label"><span class="lbl-icon">ᚠ</span> Skill Attributes</div>
+      <div class="skills-grid">
+        <div class="skill-item">
+          <div class="skill-name">2D Art <span>90%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">3D Modeling <span>75%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Game Design <span>80%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Level Design <span>70%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Unity Engine <span>65%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Coding <span>1%</span></div>
+          <div class="skill-bar"><div class="skill-fill" style="width:1%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="exp-section reveal">
+    <h3 class="exp-title">✦ Perjalanan Petualangan ✦</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="exp-org">Kore Agate</div>
+          <div class="exp-role">Peserta Program Game Dev</div>
+          <div class="exp-year">ᚱ Workshop / Bootcamp</div>
+          <div class="exp-desc">Mengikuti program game development dari Kore Agate, salah satu studio game Indonesia. Belajar pipeline produksi game, dari konsep sampai implementasi di engine.</div>
+          <div class="exp-tags"><span class="exp-tag">Game Dev</span><span class="exp-tag">Studio Pipeline</span><span class="exp-tag">Workshop</span></div>
+        </div>
+        <div class="timeline-dot"></div>
+        <div style="flex:1"></div>
+      </div>
+      <div class="timeline-item">
+        <div style="flex:1"></div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="exp-org">Gingger Sun</div>
+          <div class="exp-role">Peserta Kelas Game Art</div>
+          <div class="exp-year">ᚹ Kelas Intensif</div>
+          <div class="exp-desc">Ikut kelas seni game bareng Gingger Sun, mendalami visual storytelling dan estetika game. Fokus ke 2D art style dan karakter desain untuk game.</div>
+          <div class="exp-tags"><span class="exp-tag">2D Art</span><span class="exp-tag">Character Design</span><span class="exp-tag">Intensif</span></div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <div class="exp-org">Kelas IP Character</div>
+          <div class="exp-role">Peserta Kelas IP Char</div>
+          <div class="exp-year">ᚠ Kelas Karakter &amp; IP</div>
+          <div class="exp-desc">Belajar cara membuat karakter IP (Intellectual Property) yang kuat dan bisa dikembangkan menjadi sebuah brand atau franchise dalam dunia game dan media.</div>
+          <div class="exp-tags"><span class="exp-tag">IP Creation</span><span class="exp-tag">Character Dev</span><span class="exp-tag">Branding</span></div>
+        </div>
+        <div class="timeline-dot"></div>
+        <div style="flex:1"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==============================
+    SERTIFIKAT
+    Cara pakai:
+    - Ganti src="NAMA_FILE_FOTO_LO.jpg" di tiap cert-img-wrap
+    - Pastikan file foto sertifikat ada di folder yang sama dengan file HTML ini
+    - Format yang support: .jpg .jpeg .png .webp
+  ============================== -->
+  <div class="cert-section reveal">
+    <h3 class="exp-title">✦ Sertifikat Grimoire ✦</h3>
+    <div class="certs-grid">
+
+      <!-- CERT 1 -->
+      <div class="cert-card">
+        <div class="cert-img-wrap">
+          <!--
+            ↓↓↓ GANTI src INI dengan nama file foto sertifikat lo ↓↓↓
+            Contoh: src="sertifikat-kore-agate.jpg"
+          -->
+          <img
+            src="Agate.png"
+            alt="Sertifikat Game Development"
+            onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'cert-img-placeholder\'><span class=\'ph-icon\'>📜</span><span>Taruh foto sertifikat di sini</span><span style=\'font-size:8px;opacity:0.5;margin-top:4px;\'>Ganti src=&quot;...&quot; di HTML</span></div>'"
+          />
+        </div>
+        <div class="cert-card-body">
+          <div class="cert-icon">📜</div>
+          <div>
+            <img src="a" alt="">
+            <div class="cert-name">Sertifikat Game Development</div>
+            <div class="cert-issuer">Program Kore Agate — Studio Game Indonesia</div>
+            <span class="cert-year">ᚱ 2024</span>
+          </div>
+        </div>
+        <button class="btn-view cert-view-btn"
+          onclick="openCertModal('Sertifikat Game Development','Program Kore Agate — Studio Game Indonesia','ᚱ 2024','📜','Sertifikat resmi dari program Game Development Kore Agate. Mencakup pipeline produksi game profesional dari konsep hingga implementasi di engine.','Agate.png')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          View
+        </button>
+      </div>
+
+      <!-- CERT 2 -->
+      <div class="cert-card">
+        <div class="cert-img-wrap">
+          <!--
+            ↓↓↓ GANTI src INI dengan nama file foto sertifikat lo ↓↓↓
+            Contoh: src="sertifikat-game-art.jpg"
+          -->
+          <img
+            src="Sertifikat Wikrama 135 Kadek (1).png"
+            alt="Sertifikat   "
+            onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'cert-img-placeholder\'><span class=\'ph-icon\'>🎖</span><span>Taruh foto sertifikat di sini</span><span style=\'font-size:8px;opacity:0.5;margin-top:4px;\'>Ganti src=&quot;...&quot; di HTML</span></div>'"
+          />
+        </div>
+        <div class="cert-card-body">
+          <div class="cert-icon">🎖</div>
+          <div>
+            <div class="cert-name">Sertifikat Game Art &amp; IP Char</div>
+            <div class="cert-issuer">Kelas Gingger Sun &amp; IP Character Class</div>
+            <span class="cert-year">ᚹ 2024</span>
+          </div>
+        </div>
+        <button class="btn-view cert-view-btn"
+          onclick="openCertModal('Sertifikat Game Art &amp; IP Char','Kelas Gingger Sun &amp; IP Character Class','ᚹ 2024','🎖','Sertifikat dari dua kelas intensif: Game Art bersama Gingger Sun yang berfokus pada 2D art style, serta IP Character Class yang mengajarkan cara membangun karakter IP yang kuat.','Sertifikat Wikrama 135 Kadek (1).png')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          View
+        </button>
+      </div>
+
+        <!-- CERT 3 -->
+      <div class="cert-card">
+        <div class="cert-img-wrap">
+          <!--
+            ↓↓↓ GANTI src INI dengan nama file foto sertifikat lo ↓↓↓
+            Contoh: src="sertifikat-game-art.jpg"
+          -->
+          <img
+            src="IGDX.png"
+            alt="Sertifikat "
+            onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'cert-img-placeholder\'><span class=\'ph-icon\'>🎖</span><span>Taruh foto sertifikat di sini</span><span style=\'font-size:8px;opacity:0.5;margin-top:4px;\'>Ganti src=&quot;...&quot; di HTML</span></div>'"
+          />
+        </div>
+        <div class="cert-card-body">
+          <div class="cert-icon">🎖</div>
+          <div>
+            <div class="cert-name">Sertifikat IGDX  </div>
+            <div class="cert-issuer">Seminar Dari Asosiasi Game Indonesia (AGI)  </div>
+            <span class="cert-year">ᚹ 2024</span>
+          </div>
+        </div>
+        <button class="btn-view cert-view-btn"
+          onclick="openCertModal('Sertifikat Seminar','Seminar Game Pertama yang saya ikuti','ᚹ 2024','🎖','IGDX Career Seminar Career Guidance For Aspiring Game Developer yang diselenggarakan oleh Kementerian Komunikasi dan Informatika bekerja sama dengan SMK Wikrama Bogor.Jakarta, 18 Desember 2024','IGDX.png')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          View
+        </button>
+      </div>
+
+        <!-- CERT 4 -->
+      <div class="cert-card">
+        <div class="cert-img-wrap">
+          <!--
+            ↓↓↓ GANTI src INI dengan nama file foto sertifikat lo ↓↓↓
+            Contoh: src="sertifikat-game-art.jpg"
+          -->
+          <img
+            src="unity esential.png"
+            alt="Sertifikat "
+            onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'cert-img-placeholder\'><span class=\'ph-icon\'>🎖</span><span>Taruh foto sertifikat di sini</span><span style=\'font-size:8px;opacity:0.5;margin-top:4px;\'>Ganti src=&quot;...&quot; di HTML</span></div>'"
+          />
+        </div>
+        <div class="cert-card-body">
+          <div class="cert-icon">🎖</div>
+          <div>
+            <div class="cert-name">Sertifikat Unity Esential  </div>
+            <div class="cert-issuer">Kelas Dari Unity Esential  </div>
+            <span class="cert-year">ᚹ 2024</span>
+          </div>
+        </div>
+        <button class="btn-view cert-view-btn"
+          onclick="openCertModal('Sertifikat kelas unity esential','kelas Game Pertama yang langsung terjun ke unity','ᚹ 2024','🎖','si unity esential saya belajar basic dari unity dan membuat game 2D sederhana','unity esential.png')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          View
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <p class="footer-text">Forged with magic · Wistoria Academy · Student Game Developer · 2024</p>
+  </footer>
+</div>
+
+<!-- ===================== PORTFOLIO ===================== -->
+<div class="page" id="portfolio">
+  <div class="page-header reveal">
+    <span class="page-tag">ᚠ Wistoria Artcraft ᚠ</span>
+    <h2 class="page-title">Port<span class="accent">folio</span></h2>
+    <span class="page-title-line"></span>
+  </div>
+
+  <div class="projects-grid">
+    <!-- PROJECT 001 -->
+    <div class="project-card reveal">
+      <div class="project-thumb">
+        <img src="Screenshot (243).png" alt="Reze" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=\'project-thumb-placeholder\'><span>✦</span><span>Project 001</span></div>')" />
+        <div class="thumb-gradient"></div>
+        <div class="project-type-badge badge-3d">3D Aset</div>
+        <div class="thumb-overlay">
+          <div class="guardian-rune-ring"></div>
+          <svg class="sword-guardian" viewBox="0 0 60 200" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2A4A8C"/><stop offset="40%" stop-color="#D6DFF5"/><stop offset="60%" stop-color="#EEF2FF"/><stop offset="100%" stop-color="#4A72C8"/></linearGradient><linearGradient id="hg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7C5CBF"/><stop offset="100%" stop-color="#3D2A70"/></linearGradient><filter id="gw1"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <polygon points="30,2 35,155 30,165 25,155" fill="url(#bg1)" filter="url(#gw1)"/><polygon points="30,60 35,155 30,165 25,155" fill="rgba(74,114,200,0.3)"/><line x1="30" y1="4" x2="30" y2="158" stroke="#EEF2FF" stroke-width="0.5" opacity="0.6"/><rect x="12" y="152" width="36" height="6" rx="2" fill="url(#hg1)"/><rect x="22" y="158" width="16" height="28" rx="3" fill="#3D2A70"/><rect x="24" y="160" width="12" height="24" rx="2" fill="#7C5CBF" opacity="0.4"/><line x1="30" y1="162" x2="30" y2="184" stroke="#A87DE8" stroke-width="1" opacity="0.6"/><circle cx="30" cy="188" r="6" fill="#4A72C8"/><circle cx="30" cy="188" r="3" fill="#7DE0EE"/><text x="24" y="175" font-size="6" fill="#6B97F0" font-family="serif" opacity="0.8">ᚱ</text>
+          </svg>
+          <div class="sword-sparks"><div class="spark" style="--sx:-30px;--sy:-25px;animation-delay:0.05s;background:#7DE0EE;"></div><div class="spark" style="--sx:28px;--sy:-30px;animation-delay:0.1s;background:#6B97F0;"></div><div class="spark" style="--sx:-22px;--sy:20px;animation-delay:0.08s;background:#A87DE8;"></div><div class="spark" style="--sx:35px;--sy:18px;animation-delay:0.15s;background:#7DE0EE;"></div><div class="spark" style="--sx:-10px;--sy:-35px;animation-delay:0.12s;background:#D6DFF5;"></div><div class="spark" style="--sx:15px;--sy:-28px;animation-delay:0.06s;background:#A87DE8;"></div></div>
+          <div class="sealed-text">ᚱ Sealed by the Guardian ᚱ</div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-num">PROJECT · 001</div>
+        <div class="project-name">Reze</div>
+        <p class="project-desc">Reze adalah karakter dari anime Chainsaw Man. Saya tertarik membuatnya karena Reze memiliki kepribadian yang hampir mirip dengan saya.</p>
+        <div class="project-tech"><span class="tech-tag">Unity 3D</span><span class="tech-tag">Blender</span><span class="tech-tag">Game Design</span><span class="tech-tag">Character Design</span></div>
+        <div class="project-meta">
+          <span class="project-year">ᚱ 2024</span>
+          <div class="project-links"><button class="btn-view" onclick="openProjectModal('PROJECT · 001','Reze','Screenshot (243).png','Reze adalah karakter dari anime Chainsaw Man. Saya tertarik membuatnya karena Reze memiliki kepribadian yang hampir mirip dengan saya. Karakter ini dibuat menggunakan Blender untuk modeling 3D dan Unity 3D untuk implementasi di engine game.','Unity 3D,Blender,Game Design,Character Design')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 002 -->
+    <div class="project-card reveal">
+      <div class="project-thumb">
+        <img src="Screenshot (234).png" alt="Black Hole" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=\'project-thumb-placeholder\'><span>◆</span><span>Project 002</span></div>')" />
+        <div class="thumb-gradient"></div>
+        <div class="project-type-badge badge-3d">3D Aset</div>
+        <div class="thumb-overlay">
+          <div class="guardian-rune-ring"></div>
+          <svg class="sword-guardian" viewBox="0 0 60 200" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2A4A8C"/><stop offset="40%" stop-color="#D6DFF5"/><stop offset="60%" stop-color="#EEF2FF"/><stop offset="100%" stop-color="#4A72C8"/></linearGradient><linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7C5CBF"/><stop offset="100%" stop-color="#3D2A70"/></linearGradient><filter id="gw2"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <polygon points="30,2 35,155 30,165 25,155" fill="url(#bg2)" filter="url(#gw2)"/><polygon points="30,60 35,155 30,165 25,155" fill="rgba(74,114,200,0.3)"/><line x1="30" y1="4" x2="30" y2="158" stroke="#EEF2FF" stroke-width="0.5" opacity="0.6"/><rect x="12" y="152" width="36" height="6" rx="2" fill="url(#hg2)"/><rect x="22" y="158" width="16" height="28" rx="3" fill="#3D2A70"/><rect x="24" y="160" width="12" height="24" rx="2" fill="#7C5CBF" opacity="0.4"/><line x1="30" y1="162" x2="30" y2="184" stroke="#A87DE8" stroke-width="1" opacity="0.6"/><circle cx="30" cy="188" r="6" fill="#4A72C8"/><circle cx="30" cy="188" r="3" fill="#7DE0EE"/><text x="24" y="175" font-size="6" fill="#6B97F0" font-family="serif" opacity="0.8">ᚱ</text>
+          </svg>
+          <div class="sword-sparks"><div class="spark" style="--sx:-30px;--sy:-25px;animation-delay:0.05s;background:#7DE0EE;"></div><div class="spark" style="--sx:28px;--sy:-30px;animation-delay:0.1s;background:#6B97F0;"></div><div class="spark" style="--sx:-22px;--sy:20px;animation-delay:0.08s;background:#A87DE8;"></div><div class="spark" style="--sx:35px;--sy:18px;animation-delay:0.15s;background:#7DE0EE;"></div><div class="spark" style="--sx:-10px;--sy:-35px;animation-delay:0.12s;background:#D6DFF5;"></div><div class="spark" style="--sx:15px;--sy:-28px;animation-delay:0.06s;background:#A87DE8;"></div></div>
+          <div class="sealed-text">ᚱ Sealed by the Guardian ᚱ</div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-num">PROJECT · 002</div>
+        <div class="project-name">Black Hole</div>
+        <p class="project-desc">Aset 3D environment — bagian langit. Saya diminta membuat black hole dengan warna oren dan hitam.</p>
+        <div class="project-tech"><span class="tech-tag">Blender</span><span class="tech-tag">3D Modeling</span><span class="tech-tag">Lighting</span><span class="tech-tag">Shader</span></div>
+        <div class="project-meta">
+          <span class="project-year">ᚹ 2024</span>
+          <div class="project-links"><button class="btn-view" onclick="openProjectModal('PROJECT · 002','Black Hole','Screenshot (234).png','Aset 3D environment berupa black hole dengan warna oren dan hitam yang dramatis. Dibuat menggunakan Blender dengan fokus pada lighting dan shader untuk menciptakan efek gravitasi yang memukau.','Blender,3D Modeling,Lighting,Shader')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 003 -->
+    <div class="project-card reveal">
+      <div class="project-thumb">
+        <img src="Screenshot 2026-05-12 145931.png" alt="Racing Car" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=\'project-thumb-placeholder\'><span>◆</span><span>Project 003</span></div>')" />
+        <div class="thumb-gradient"></div>
+        <div class="project-type-badge badge-3d">3D Aset</div>
+        <div class="thumb-overlay">
+          <div class="guardian-rune-ring"></div>
+          <svg class="sword-guardian" viewBox="0 0 60 200" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="bg3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2A4A8C"/><stop offset="40%" stop-color="#D6DFF5"/><stop offset="60%" stop-color="#EEF2FF"/><stop offset="100%" stop-color="#4A72C8"/></linearGradient><linearGradient id="hg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7C5CBF"/><stop offset="100%" stop-color="#3D2A70"/></linearGradient><filter id="gw3"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <polygon points="30,2 35,155 30,165 25,155" fill="url(#bg3)" filter="url(#gw3)"/><polygon points="30,60 35,155 30,165 25,155" fill="rgba(74,114,200,0.3)"/><line x1="30" y1="4" x2="30" y2="158" stroke="#EEF2FF" stroke-width="0.5" opacity="0.6"/><rect x="12" y="152" width="36" height="6" rx="2" fill="url(#hg3)"/><rect x="22" y="158" width="16" height="28" rx="3" fill="#3D2A70"/><rect x="24" y="160" width="12" height="24" rx="2" fill="#7C5CBF" opacity="0.4"/><line x1="30" y1="162" x2="30" y2="184" stroke="#A87DE8" stroke-width="1" opacity="0.6"/><circle cx="30" cy="188" r="6" fill="#4A72C8"/><circle cx="30" cy="188" r="3" fill="#7DE0EE"/><text x="24" y="175" font-size="6" fill="#6B97F0" font-family="serif" opacity="0.8">ᚱ</text>
+          </svg>
+          <div class="sword-sparks"><div class="spark" style="--sx:-30px;--sy:-25px;animation-delay:0.05s;background:#7DE0EE;"></div><div class="spark" style="--sx:28px;--sy:-30px;animation-delay:0.1s;background:#6B97F0;"></div><div class="spark" style="--sx:-22px;--sy:20px;animation-delay:0.08s;background:#A87DE8;"></div><div class="spark" style="--sx:35px;--sy:18px;animation-delay:0.15s;background:#7DE0EE;"></div><div class="spark" style="--sx:-10px;--sy:-35px;animation-delay:0.12s;background:#D6DFF5;"></div><div class="spark" style="--sx:15px;--sy:-28px;animation-delay:0.06s;background:#A87DE8;"></div></div>
+          <div class="sealed-text">ᚱ Sealed by the Guardian ᚱ</div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-num">PROJECT · 003</div>
+        <div class="project-name">Racing Car</div>
+        <p class="project-desc">Aset 3D animasi mobil. Saya terinspirasi dari kecelakaan di balapan F1 untuk membuat adegan dramatis ini.</p>
+        <div class="project-tech"><span class="tech-tag">Blender</span><span class="tech-tag">3D Modeling</span><span class="tech-tag">Lighting</span><span class="tech-tag">Shader</span></div>
+        <div class="project-meta">
+          <span class="project-year">ᚠ 2024</span>
+          <div class="project-links"><button class="btn-view" onclick="openProjectModal('PROJECT · 003','Racing Car','Screenshot 2026-05-12 145931.png','Aset 3D animasi mobil yang terinspirasi dari kecelakaan dramatik di balapan F1. Dibuat menggunakan Blender dengan penekanan pada lighting dan shader untuk membangun suasana adegan yang intens.','Blender,3D Modeling,Lighting,Shader')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 004 -->
+    <div class="project-card reveal">
+      <div class="project-thumb">
+        <img src="Screenshot 2026-05-14 221840.png" alt="IP Character" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=\'project-thumb-placeholder\'><span>◆</span><span>Project 004</span></div>')" />
+        <div class="thumb-gradient"></div>
+        <div class="project-type-badge badge-2d">2D Aset</div>
+        <div class="thumb-overlay">
+          <div class="guardian-rune-ring"></div>
+          <svg class="sword-guardian" viewBox="0 0 60 200" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="bg4" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2A4A8C"/><stop offset="40%" stop-color="#D6DFF5"/><stop offset="60%" stop-color="#EEF2FF"/><stop offset="100%" stop-color="#4A72C8"/></linearGradient><linearGradient id="hg4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7C5CBF"/><stop offset="100%" stop-color="#3D2A70"/></linearGradient><filter id="gw4"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <polygon points="30,2 35,155 30,165 25,155" fill="url(#bg4)" filter="url(#gw4)"/><polygon points="30,60 35,155 30,165 25,155" fill="rgba(74,114,200,0.3)"/><line x1="30" y1="4" x2="30" y2="158" stroke="#EEF2FF" stroke-width="0.5" opacity="0.6"/><rect x="12" y="152" width="36" height="6" rx="2" fill="url(#hg4)"/><rect x="22" y="158" width="16" height="28" rx="3" fill="#3D2A70"/><rect x="24" y="160" width="12" height="24" rx="2" fill="#7C5CBF" opacity="0.4"/><line x1="30" y1="162" x2="30" y2="184" stroke="#A87DE8" stroke-width="1" opacity="0.6"/><circle cx="30" cy="188" r="6" fill="#4A72C8"/><circle cx="30" cy="188" r="3" fill="#7DE0EE"/><text x="24" y="175" font-size="6" fill="#6B97F0" font-family="serif" opacity="0.8">ᚱ</text>
+          </svg>
+          <div class="sword-sparks"><div class="spark" style="--sx:-30px;--sy:-25px;animation-delay:0.05s;background:#7DE0EE;"></div><div class="spark" style="--sx:28px;--sy:-30px;animation-delay:0.1s;background:#6B97F0;"></div><div class="spark" style="--sx:-22px;--sy:20px;animation-delay:0.08s;background:#A87DE8;"></div><div class="spark" style="--sx:35px;--sy:18px;animation-delay:0.15s;background:#7DE0EE;"></div><div class="spark" style="--sx:-10px;--sy:-35px;animation-delay:0.12s;background:#D6DFF5;"></div><div class="spark" style="--sx:15px;--sy:-28px;animation-delay:0.06s;background:#A87DE8;"></div></div>
+          <div class="sealed-text">ᚱ Sealed by the Guardian ᚱ</div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-num">PROJECT · 004</div>
+        <div class="project-name">IP Character</div>
+        <p class="project-desc">Menggambar IP Character mengikuti trend yang sedang ramai di media sosial.</p>
+        <div class="project-tech"><span class="tech-tag">Clip Studio Paint</span><span class="tech-tag">2D Character</span><span class="tech-tag">Lighting</span><span class="tech-tag">Shader</span></div>
+        <div class="project-meta">
+          <span class="project-year">ᚾ 2024</span>
+          <div class="project-links"><button class="btn-view" onclick="openProjectModal('PROJECT · 004','IP Character','Screenshot 2026-05-14 221840.png','Karakter IP (Intellectual Property) yang digambar mengikuti trend yang sedang ramai di media sosial. Dibuat menggunakan Clip Studio Paint dengan teknik 2D character art, lengkap dengan lighting dan shading.','Clip Studio Paint,2D Character,Lighting,Shader')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 005 -->
+    <div class="project-card reveal">
+      <div class="project-thumb">
+        <img src="Screenshot (128).png" alt="Ruang Makan" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=\'project-thumb-placeholder\'><span>◆</span><span>Project 005</span></div>')" />
+        <div class="thumb-gradient"></div>
+        <div class="project-type-badge badge-3d">3D Aset</div>
+        <div class="thumb-overlay">
+          <div class="guardian-rune-ring"></div>
+          <svg class="sword-guardian" viewBox="0 0 60 200" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="bg5" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2A4A8C"/><stop offset="40%" stop-color="#D6DFF5"/><stop offset="60%" stop-color="#EEF2FF"/><stop offset="100%" stop-color="#4A72C8"/></linearGradient><linearGradient id="hg5" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7C5CBF"/><stop offset="100%" stop-color="#3D2A70"/></linearGradient><filter id="gw5"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <polygon points="30,2 35,155 30,165 25,155" fill="url(#bg5)" filter="url(#gw5)"/><polygon points="30,60 35,155 30,165 25,155" fill="rgba(74,114,200,0.3)"/><line x1="30" y1="4" x2="30" y2="158" stroke="#EEF2FF" stroke-width="0.5" opacity="0.6"/><rect x="12" y="152" width="36" height="6" rx="2" fill="url(#hg5)"/><rect x="22" y="158" width="16" height="28" rx="3" fill="#3D2A70"/><rect x="24" y="160" width="12" height="24" rx="2" fill="#7C5CBF" opacity="0.4"/><line x1="30" y1="162" x2="30" y2="184" stroke="#A87DE8" stroke-width="1" opacity="0.6"/><circle cx="30" cy="188" r="6" fill="#4A72C8"/><circle cx="30" cy="188" r="3" fill="#7DE0EE"/><text x="24" y="175" font-size="6" fill="#6B97F0" font-family="serif" opacity="0.8">ᚱ</text>
+          </svg>
+          <div class="sword-sparks"><div class="spark" style="--sx:-30px;--sy:-25px;animation-delay:0.05s;background:#7DE0EE;"></div><div class="spark" style="--sx:28px;--sy:-30px;animation-delay:0.1s;background:#6B97F0;"></div><div class="spark" style="--sx:-22px;--sy:20px;animation-delay:0.08s;background:#A87DE8;"></div><div class="spark" style="--sx:35px;--sy:18px;animation-delay:0.15s;background:#7DE0EE;"></div><div class="spark" style="--sx:-10px;--sy:-35px;animation-delay:0.12s;background:#D6DFF5;"></div><div class="spark" style="--sx:15px;--sy:-28px;animation-delay:0.06s;background:#A87DE8;"></div></div>
+          <div class="sealed-text">ᚱ Sealed by the Guardian ᚱ</div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-num">PROJECT · 005</div>
+        <div class="project-name">Ruang Makan</div>
+        <p class="project-desc">Ruang makan sederhana yang menggabungkan base color dan lighting untuk menghasilkan suasana yang diinginkan.</p>
+        <div class="project-tech"><span class="tech-tag">Blender</span><span class="tech-tag">3D Modeling</span><span class="tech-tag">Lighting</span><span class="tech-tag">Shader</span></div>
+        <div class="project-meta">
+          <span class="project-year">ᚦ 2024</span>
+          <div class="project-links"><button class="btn-view" onclick="openProjectModal('PROJECT · 005','Ruang Makan','Screenshot (128).png','Ruang makan sederhana yang menggabungkan base color dan lighting untuk menghasilkan suasana yang diinginkan. Karya ini menunjukkan pemahaman tentang komposisi interior 3D dan teknik pencahayaan dalam Blender.','Blender,3D Modeling,Lighting,Shader')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 006 -->
+    <div class="project-card reveal">
+      <div class="project-thumb">
+        <img src="hatsune miku.png" alt="Adobe Photoshop Poster" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div class=\'project-thumb-placeholder\'><span>◆</span><span>Project 006</span></div>')" />
+        <div class="thumb-gradient"></div>
+        <div class="project-type-badge badge-2d">2D Aset</div>
+        <div class="thumb-overlay">
+          <div class="guardian-rune-ring"></div>
+          <svg class="sword-guardian" viewBox="0 0 60 200" xmlns="http://www.w3.org/2000/svg">
+            <defs><linearGradient id="bg6" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#2A4A8C"/><stop offset="40%" stop-color="#D6DFF5"/><stop offset="60%" stop-color="#EEF2FF"/><stop offset="100%" stop-color="#4A72C8"/></linearGradient><linearGradient id="hg6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7C5CBF"/><stop offset="100%" stop-color="#3D2A70"/></linearGradient><filter id="gw6"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <polygon points="30,2 35,155 30,165 25,155" fill="url(#bg6)" filter="url(#gw6)"/><polygon points="30,60 35,155 30,165 25,155" fill="rgba(74,114,200,0.3)"/><line x1="30" y1="4" x2="30" y2="158" stroke="#EEF2FF" stroke-width="0.5" opacity="0.6"/><rect x="12" y="152" width="36" height="6" rx="2" fill="url(#hg6)"/><rect x="22" y="158" width="16" height="28" rx="3" fill="#3D2A70"/><rect x="24" y="160" width="12" height="24" rx="2" fill="#7C5CBF" opacity="0.4"/><line x1="30" y1="162" x2="30" y2="184" stroke="#A87DE8" stroke-width="1" opacity="0.6"/><circle cx="30" cy="188" r="6" fill="#4A72C8"/><circle cx="30" cy="188" r="3" fill="#7DE0EE"/><text x="24" y="175" font-size="6" fill="#6B97F0" font-family="serif" opacity="0.8">ᚱ</text>
+          </svg>
+          <div class="sword-sparks"><div class="spark" style="--sx:-30px;--sy:-25px;animation-delay:0.05s;background:#7DE0EE;"></div><div class="spark" style="--sx:28px;--sy:-30px;animation-delay:0.1s;background:#6B97F0;"></div><div class="spark" style="--sx:-22px;--sy:20px;animation-delay:0.08s;background:#A87DE8;"></div><div class="spark" style="--sx:35px;--sy:18px;animation-delay:0.15s;background:#7DE0EE;"></div><div class="spark" style="--sx:-10px;--sy:-35px;animation-delay:0.12s;background:#D6DFF5;"></div><div class="spark" style="--sx:15px;--sy:-28px;animation-delay:0.06s;background:#A87DE8;"></div></div>
+          <div class="sealed-text">ᚱ Sealed by the Guardian ᚱ</div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-num">PROJECT · 006</div>
+        <div class="project-name">Poster Game</div>
+        <p class="project-desc">Poster game yang dibuat menggunakan Adobe Photoshop.</p>
+        <div class="project-tech"><span class="tech-tag">Adobe Photoshop</span><span class="tech-tag">2D Photoshop</span><span class="tech-tag">Lighting</span><span class="tech-tag">Shader</span></div>
+        <div class="project-meta">
+          <span class="project-year">ᛁ 2024</span>
+          <div class="project-links"><button class="btn-view" onclick="openProjectModal('PROJECT · 006','Adobe Photoshop','hatsune miku.png','Poster game yang dibuat menggunakan Adobe Photoshop. Karya ini menampilkan kemampuan digital compositing, manipulation foto, dan desain grafis untuk keperluan promosi game.','Adobe Photoshop,2D Photoshop,Lighting,Shader')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p class="footer-text">Forged with magic · Wistoria Academy · Student Game Developer · 2024</p>
+  </footer>
+</div>
+
+<script>
+  /* ---- CURSOR ---- */
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{
+    mx=e.clientX; my=e.clientY;
+    cursor.style.left=mx-5+'px'; cursor.style.top=my-5+'px';
+  });
+  setInterval(()=>{ rx+=(mx-rx-16)*0.15; ry+=(my-ry-16)*0.15; ring.style.left=rx+'px'; ring.style.top=ry+'px'; },16);
+  document.querySelectorAll('button,a,.project-card').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ cursor.style.transform='scale(2.2)'; ring.style.transform='scale(1.5)'; ring.style.borderColor='#6B97F0'; });
+    el.addEventListener('mouseleave',()=>{ cursor.style.transform='scale(1)'; ring.style.transform='scale(1)'; ring.style.borderColor='#4A72C8'; });
+  });
+
+  /* ---- STAR FIELD ---- */
+  const sf=document.getElementById('starField');
+  for(let i=0;i<120;i++){
+    const s=document.createElement('div'); s.className='star';
+    const sz=Math.random()*2+0.5;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}vw;top:${Math.random()*100}vh;animation-duration:${2+Math.random()*4}s;animation-delay:${Math.random()*4}s;`;
+    sf.appendChild(s);
+  }
+
+  /* ---- SPELL PARTICLES ---- */
+  const pc=document.getElementById('particles-container');
+  const pcolors=['#4A72C8','#7C5CBF','#3BBFCF','#6B97F0','#A87DE8','#7DE0EE'];
+  for(let i=0;i<18;i++){
+    const p=document.createElement('div'); p.className='spell-particle';
+    const sz=Math.random()*5+2; const col=pcolors[Math.floor(Math.random()*pcolors.length)];
+    p.style.cssText=`width:${sz}px;height:${sz}px;background:${col};left:${Math.random()*100}vw;animation-duration:${12+Math.random()*20}s;animation-delay:${Math.random()*15}s;opacity:0.4;box-shadow:0 0 ${sz*3}px ${col};`;
+    pc.appendChild(p);
+  }
+
+  /* ---- PAGE NAV ---- */
+  function showPage(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.getElementById('nav-'+id).classList.add('active');
+    window.scrollTo(0,0); setTimeout(initReveal,100); return false;
+  }
+
+  /* ---- SWORD GUARDIAN ---- */
+  function initSwordGuardian(){
+    document.querySelectorAll('.project-card').forEach(card=>{
+      const sword=card.querySelector('.sword-guardian');
+      const sparks=card.querySelectorAll('.spark');
+      let shakeTimeout, lastX=0, lastY=0;
+      card.addEventListener('mouseenter',()=>{ sparks.forEach(sp=>{ sp.style.animation='none'; void sp.offsetWidth; sp.style.animation=''; }); });
+      card.addEventListener('mousemove',e=>{
+        const dx=e.clientX-lastX, dy=e.clientY-lastY;
+        const speed=Math.sqrt(dx*dx+dy*dy);
+        lastX=e.clientX; lastY=e.clientY;
+        if(speed>18&&sword){
+          clearTimeout(shakeTimeout);
+          sword.style.animation='none'; void sword.offsetWidth;
+          sword.style.animation='swordBlock 0.25s ease-out, swordIdle 2s ease-in-out 0.3s infinite alternate';
+          sparks.forEach(sp=>{ sp.style.animation='none'; void sp.offsetWidth; sp.style.animation='sparkFly 0.5s ease-out forwards'; });
+          shakeTimeout=setTimeout(()=>{ if(sword) sword.style.animation='swordIdle 2s ease-in-out infinite alternate'; },600);
+        }
+      });
+    });
+  }
+  const styleEl=document.createElement('style');
+  styleEl.textContent=`@keyframes swordBlock{0%{filter:drop-shadow(0 0 20px rgba(168,125,232,1)) drop-shadow(0 0 40px rgba(107,151,240,0.9));transform:translate(-50%,-50%) rotate(-40deg) translateX(-6px) scale(1.05);}30%{transform:translate(-50%,-50%) rotate(-38deg) translateX(4px) scale(1.02);}60%{transform:translate(-50%,-50%) rotate(-42deg) translateX(-2px) scale(1.03);}100%{filter:drop-shadow(0 0 8px rgba(107,151,240,0.8)) drop-shadow(0 0 20px rgba(74,114,200,0.5));transform:translate(-50%,-50%) rotate(-40deg) translateX(0) scale(1);}}`;
+  document.head.appendChild(styleEl);
+  initSwordGuardian();
+
+  /* ---- SCROLL REVEAL ---- */
+  function initReveal(){
+    const els=document.querySelectorAll('.reveal');
+    const obs=new IntersectionObserver((entries)=>{
+      entries.forEach((e,i)=>{ if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'),i*110); });
+    },{threshold:0.08});
+    els.forEach(el=>{ el.classList.remove('visible'); obs.observe(el); });
+  }
+  initReveal();
+
+  /* ---- MODAL ---- */
+  const backdrop=document.getElementById('modalBackdrop');
+  const modalNum=document.getElementById('modalNum');
+  const modalName=document.getElementById('modalName');
+  const modalBody=document.getElementById('modalBody');
+
+  function openProjectModal(num,name,imgSrc,desc,techStr){
+    modalNum.textContent=num; modalName.textContent=name;
+    const tags=techStr.split(',').map(t=>`<span class="tech-tag">${t.trim()}</span>`).join('');
+    modalBody.innerHTML=`<div class="modal-img-wrap"><img src="${imgSrc}" alt="${name}" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=\'modal-img-placeholder\'><span>✦</span><span>Gambar tidak tersedia</span></div>'"/></div><div class="modal-info"><p class="modal-desc">${desc}</p><div class="modal-tech">${tags}</div></div>`;
+    backdrop.classList.add('open'); document.body.style.overflow='hidden';
+  }
+
+  function openCertModal(name,issuer,year,icon,desc,imgSrc){
+    modalNum.textContent='SERTIFIKAT'; modalName.textContent=name;
+    modalBody.innerHTML=`
+      <div class="modal-img-wrap" style="max-height:360px;">
+        <img src="${imgSrc}" alt="${name}"
+          onerror="this.style.display='none';this.parentElement.innerHTML='<div class=\'modal-img-placeholder\'><span>${icon}</span><span>Foto tidak tersedia</span></div>'"/>
+      </div>
+      <div class="cert-modal-body">
+        <div class="cert-modal-icon-big">${icon}</div>
+        <div class="cert-modal-detail">
+          <div class="cert-modal-name">${name}</div>
+          <div class="cert-modal-issuer">${issuer}</div>
+          <span class="cert-modal-year">${year}</span>
+          <p class="cert-modal-issuer" style="margin-top:14px">${desc}</p>
+          <div class="cert-modal-badge"><span>✦</span><span>Sertifikat Resmi · Wistoria Codex</span><span>✦</span></div>
+        </div>
+      </div>`;
+    backdrop.classList.add('open'); document.body.style.overflow='hidden';
+  }
+
+  function closeModal(e){ if(e.target===backdrop) closeModalDirect(); }
+  function closeModalDirect(){ backdrop.classList.remove('open'); document.body.style.overflow=''; }
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModalDirect(); });
+</script>
+</body>
+</html>
